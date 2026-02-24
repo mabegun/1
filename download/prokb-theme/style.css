@@ -1,0 +1,608 @@
+/*
+Theme Name: Проектное Бюро
+Theme URI: https://prokb.ru
+Author: PROKB Team
+Author URI: https://prokb.ru
+Description: Система управления проектами для проектного бюро. Полностью фронтенд-ориентированная тема без необходимости входа в админку.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: prokb
+Tags: project-management, front-end, custom-post-types
+*/
+
+/* ==========================================================================
+   Базовые стили
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  background: #f8fafc;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Карточки
+   ========================================================================== */
+
+.prokb-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.prokb-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+
+.prokb-card-static {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}
+
+/* ==========================================================================
+   Кнопки
+   ========================================================================== */
+
+.prokb-btn-primary {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prokb-btn-primary:hover {
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.3);
+}
+
+.prokb-btn-secondary {
+  background: white;
+  color: #475569;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.prokb-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.prokb-btn-danger {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.prokb-btn-danger:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+/* ==========================================================================
+   Поля ввода
+   ========================================================================== */
+
+.prokb-input {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+  background: white;
+  font-size: 14px;
+  width: 100%;
+  font-family: inherit;
+}
+
+.prokb-input:focus {
+  outline: none;
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.15);
+}
+
+.prokb-input::placeholder {
+  color: #94a3b8;
+}
+
+.prokb-select {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+  background: white;
+  font-size: 14px;
+  width: 100%;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+  padding-right: 40px;
+}
+
+.prokb-textarea {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+  background: white;
+  font-size: 14px;
+  width: 100%;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.prokb-textarea:focus {
+  outline: none;
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.15);
+}
+
+/* ==========================================================================
+   Сайдбар
+   ========================================================================== */
+
+.prokb-sidebar-item {
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 4px 0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  color: #475569;
+  font-family: inherit;
+}
+
+.prokb-sidebar-item:hover {
+  background: #f1f5f9;
+}
+
+.prokb-sidebar-item.active {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+}
+
+.prokb-sidebar-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Бейджи и статусы
+   ========================================================================== */
+
+.prokb-badge {
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.prokb-status-not-started { background: #f1f5f9; color: #64748b; }
+.prokb-status-in-progress { background: #dbeafe; color: #1d4ed8; }
+.prokb-status-completed { background: #dcfce7; color: #16a34a; }
+.prokb-status-revision { background: #fef3c7; color: #d97706; }
+
+.prokb-badge-red { background: #ef4444; color: white; }
+.prokb-badge-green { background: #22c55e; color: white; }
+.prokb-badge-blue { background: #3b82f6; color: white; }
+.prokb-badge-amber { background: #f59e0b; color: white; }
+
+/* ==========================================================================
+   Аватары
+   ========================================================================== */
+
+.prokb-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.prokb-avatar-lg {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+}
+
+.prokb-avatar-sm {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+.prokb-avatar-gradient {
+  background: linear-gradient(135deg, #334155 0%, #64748b 100%);
+  color: white;
+}
+
+/* ==========================================================================
+   Страницы и модальные окна
+   ========================================================================== */
+
+.prokb-page {
+  display: none;
+}
+
+.prokb-page.active {
+  display: block;
+}
+
+.prokb-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  padding: 16px;
+}
+
+.prokb-modal.active {
+  display: flex;
+}
+
+.prokb-modal-content {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Статистика
+   ========================================================================== */
+
+.prokb-stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.prokb-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1e293b, #64748b);
+  border-radius: 20px 20px 0 0;
+}
+
+/* ==========================================================================
+   Прогресс-бар
+   ========================================================================== */
+
+.prokb-progress-bar {
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prokb-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1e293b, #64748b);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ==========================================================================
+   Сообщения
+   ========================================================================== */
+
+.prokb-message-card {
+  border-radius: 16px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.prokb-message-critical {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* ==========================================================================
+   Бейдж раздела
+   ========================================================================== */
+
+.prokb-section-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Загрузка файлов
+   ========================================================================== */
+
+.prokb-file-upload {
+  border: 2px dashed #e2e8f0;
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.prokb-file-upload:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.prokb-file-upload.dragover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+/* ==========================================================================
+   Трекер времени
+   ========================================================================== */
+
+.prokb-time-tracker {
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #bfdbfe;
+}
+
+/* ==========================================================================
+   Уведомления
+   ========================================================================== */
+
+.prokb-notification {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.prokb-notification-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.prokb-notification-success {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+}
+
+.prokb-notification-warning {
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #d97706;
+}
+
+.prokb-notification-info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #2563eb;
+}
+
+/* ==========================================================================
+   Скроллбар
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   Утилиты
+   ========================================================================== */
+
+.prokb-hidden {
+  display: none !important;
+}
+
+.prokb-flex {
+  display: flex;
+}
+
+.prokb-flex-col {
+  flex-direction: column;
+}
+
+.prokb-items-center {
+  align-items: center;
+}
+
+.prokb-justify-between {
+  justify-content: space-between;
+}
+
+.prokb-justify-center {
+  justify-content: center;
+}
+
+.prokb-gap-1 { gap: 4px; }
+.prokb-gap-2 { gap: 8px; }
+.prokb-gap-3 { gap: 12px; }
+.prokb-gap-4 { gap: 16px; }
+.prokb-gap-6 { gap: 24px; }
+
+.prokb-mb-1 { margin-bottom: 4px; }
+.prokb-mb-2 { margin-bottom: 8px; }
+.prokb-mb-3 { margin-bottom: 12px; }
+.prokb-mb-4 { margin-bottom: 16px; }
+.prokb-mb-5 { margin-bottom: 20px; }
+.prokb-mb-6 { margin-bottom: 24px; }
+.prokb-mb-8 { margin-bottom: 32px; }
+
+.prokb-mt-1 { margin-top: 4px; }
+.prokb-mt-2 { margin-top: 8px; }
+.prokb-mt-3 { margin-top: 12px; }
+.prokb-mt-4 { margin-top: 16px; }
+
+.prokb-p-3 { padding: 12px; }
+.prokb-p-4 { padding: 16px; }
+.prokb-p-5 { padding: 20px; }
+.prokb-p-6 { padding: 24px; }
+.prokb-p-8 { padding: 32px; }
+
+.prokb-text-sm { font-size: 14px; }
+.prokb-text-xs { font-size: 12px; }
+.prokb-text-lg { font-size: 18px; }
+.prokb-text-xl { font-size: 20px; }
+.prokb-text-2xl { font-size: 24px; }
+.prokb-text-3xl { font-size: 30px; }
+
+.prokb-font-medium { font-weight: 500; }
+.prokb-font-semibold { font-weight: 600; }
+.prokb-font-bold { font-weight: 700; }
+
+.prokb-text-slate-500 { color: #64748b; }
+.prokb-text-slate-600 { color: #475569; }
+.prokb-text-slate-700 { color: #334155; }
+.prokb-text-slate-800 { color: #1e293b; }
+.prokb-text-red-500 { color: #ef4444; }
+.prokb-text-green-600 { color: #16a34a; }
+.prokb-text-blue-600 { color: #2563eb; }
+
+.prokb-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prokb-grid { display: grid; }
+.prokb-grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.prokb-grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.prokb-grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.prokb-col-span-2 { grid-column: span 2; }
+
+.prokb-w-full { width: 100%; }
+.prokb-flex-1 { flex: 1; }
+.prokb-min-w-0 { min-width: 0; }
+
+.prokb-bg-slate-50 { background: #f8fafc; }
+.prokb-bg-slate-100 { background: #f1f5f9; }
+
+.prokb-rounded-lg { border-radius: 8px; }
+.prokb-rounded-xl { border-radius: 12px; }
+
+.prokb-border { border: 1px solid #e2e8f0; }
+.prokb-border-t { border-top: 1px solid #e2e8f0; }
+.prokb-border-b { border-bottom: 1px solid #e2e8f0; }
+
+.prokb-opacity-50 { opacity: 0.5; }
+
+.prokb-pointer-events-none { pointer-events: none; }
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .prokb-grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .prokb-grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .prokb-sidebar {
+    position: fixed;
+    left: -288px;
+    top: 0;
+    height: 100vh;
+    z-index: 100;
+    transition: left 0.3s ease;
+  }
+  
+  .prokb-sidebar.open {
+    left: 0;
+  }
+  
+  .prokb-grid-cols-4,
+  .prokb-grid-cols-3,
+  .prokb-grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .prokb-col-span-2 {
+    grid-column: span 1;
+  }
+}
